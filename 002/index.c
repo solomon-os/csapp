@@ -17,7 +17,7 @@ void show_float(float x) { show_bytes((byte_pointer)&x, sizeof(float)); }
 
 void show_pointer(void *x) { show_bytes((byte_pointer)&x, sizeof(void *)); }
 
-int main() {
+void problem_0() {
   // unsigned long value = 0b00110111001111011010;
   unsigned value = 12345;
   const char *s = "abcdef";
@@ -26,7 +26,6 @@ int main() {
   show_int(value);
   show_float(value);
   show_pointer(&value);
-
-  // printf("hex: 0x%lX\n", value); // 0x373DA
-  return 0;
 }
+
+int main() { return 0; }

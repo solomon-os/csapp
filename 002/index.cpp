@@ -14,8 +14,7 @@ template <typename T> void show_object(const T &x) {
   auto *p = reinterpret_cast<const std::uint8_t *>(&x);
   show_bytes({p, sizeof(T)});
 }
-
-int main() {
+void problem_0() {
   const std::uint32_t value = 12345;
   const char s[7] = "abcdef";
 
@@ -34,3 +33,5 @@ int main() {
   show_object(static_cast<float>(value));
   show_object(&value);
 }
+
+int main() {}

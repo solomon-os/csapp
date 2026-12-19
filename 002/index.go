@@ -22,7 +22,7 @@ func address(p *uint32) uint64 {
 	return uint64(reflect.ValueOf(p).Pointer())
 }
 
-func main() {
+func problem_0() {
 	value := uint32(12345)
 	s := "abcdef"
 
@@ -31,4 +31,7 @@ func main() {
 	showObject(int32(value))
 	showObject(float32(value))
 	showObject(address(&value))
+}
+
+func main() {
 }
