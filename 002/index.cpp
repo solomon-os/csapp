@@ -1,39 +1,36 @@
-#include <cstddef>
-#include <cstdio>
-#include <iostream>
+#include <cstdint>
+#include <cstring>
+#include <print>
+#include <span>
 
-using byte_pointer = unsigned char *;
-
-void show_bytes(const byte_pointer start, std::size_t len) {
-  start[0] = 0xff;
-  for (int i = 0; i < len; i++) {
-    printf(" %.2x", start[i]);
+void show_bytes(std::span<const std::uint8_t> bytes) {
+  for (auto b : bytes) {
+    std::print(" {:02x}", b);
   }
-  std::cout << std::endl;
+  std::println();
 }
 
-void show_int(int x) {
-  show_bytes(reinterpret_cast<byte_pointer>(&x), sizeof(int));
-}
-
-void show_float(float x) {
-  show_bytes(reinterpret_cast<byte_pointer>(&x), sizeof(float));
-}
-
-void show_pointer(void *x) {
-  show_bytes(reinterpret_cast<byte_pointer>(&x), sizeof(void *));
+template <typename T> void show_object(const T &x) {
+  auto *p = reinterpret_cast<const std::uint8_t *>(&x);
+  show_bytes({p, sizeof(T)});
 }
 
 int main() {
-  // unsigned long value = 0b0011'0111'0011'1101'1010;
+  const std::uint32_t value = 12345;
+  const char s[7] = "abcdef";
 
-  unsigned value = 2;
+  int x = 2;
+  int y = 1;
+  std::printf("x: %d y: %d\n", x, y);
+  x = x ^ y;
+  y = x ^ y;
+  x = x ^ y;
+  std::printf("x: %d y: %d\n", x, y);
 
-  show_int(value);
-  show_float(value);
-  show_pointer(&value);
-
-  // std::cout << "hex: 0x" << std::hex << std::uppercase << value
-  // << '\n'; // 0x373DA
-  return 0;
+  // show_bytes({reinterpret_cast<const std::uint8_t *>(s),
+  // std::strlen(s)});
+  show_object(s);
+  show_object(static_cast<std::int32_t>(value));
+  show_object(static_cast<float>(value));
+  show_object(&value);
 }
