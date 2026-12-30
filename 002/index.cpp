@@ -1,5 +1,4 @@
 #include <cstdint>
-#include <cstring>
 #include <print>
 #include <span>
 
@@ -34,4 +33,8 @@ void problem_0() {
   show_object(&value);
 }
 
-int main() {}
+int main() {
+  int32_t x = -2147483647 - 2;
+  std::println("{}", x);
+  std::println("{}", INT32_MIN);
+}
